@@ -1,0 +1,186 @@
+/* JomJoin! global styles — theme variables first so the team can tweak one place. */
+:root {
+  --color-primary: #800020;      /* Burgundy */
+  --color-primary-dark: #5c0017;
+  --color-primary-light: #a52a4a;
+  --color-background: #fff8e7;   /* Cream */
+  --color-surface: #ffffff;
+  --color-text: #2b2b2b;
+  --color-text-muted: #6b5d4f;
+  --radius-card: 16px;
+  --shadow-card: 0 2px 8px rgba(128, 0, 32, 0.1);
+  --font-body: system-ui, 'Segoe UI', Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--color-text);
+  background-color: var(--color-background);
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header / brand */
+.app-header {
+  background-color: var(--color-primary);
+  color: #fff;
+  padding: 1rem 1.25rem;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+}
+
+.brand-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.brand-tagline {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+/* Navbar */
+.navbar {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid rgba(128, 0, 32, 0.15);
+  box-shadow: var(--shadow-card);
+}
+
+.navbar ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 1rem;
+}
+
+.nav-link {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.nav-link:hover {
+  background-color: rgba(128, 0, 32, 0.08);
+}
+
+.nav-link.active {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+/* Main content */
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 2.5rem;
+}
+
+.page-intro {
+  color: var(--color-text-muted);
+  max-width: 60ch;
+}
+
+/* Cards */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: 1.25rem;
+}
+
+.card h2 {
+  margin: 0.5rem 0 0.25rem;
+  font-size: 1.1rem;
+}
+
+.card p {
+  margin: 0.25rem 0;
+  color: var(--color-text-muted);
+}
+
+.card-placeholder {
+  margin-top: 1.25rem;
+  text-align: center;
+  padding: 2.5rem 1.25rem;
+}
+
+/* Merit badges */
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.badge-merit {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.badge-nonmerit {
+  background-color: rgba(128, 0, 32, 0.12);
+  color: var(--color-primary-dark);
+}
+
+/* Footer */
+.app-footer {
+  background-color: var(--color-primary);
+  color: #fff;
+  text-align: center;
+  padding: 0.9rem 1rem;
+  font-size: 0.85rem;
+}
+
+.app-footer p {
+  margin: 0;
+}
+
+/* Small screens */
+@media (max-width: 600px) {
+  .navbar ul {
+    padding: 0.5rem;
+  }
+
+  .nav-link {
+    flex: 1 1 auto;
+    text-align: center;
+    font-size: 0.85rem;
+    padding: 0.45rem 0.6rem;
+  }
+
+  .app-main {
+    padding: 1.25rem 1rem 2rem;
+  }
+}
