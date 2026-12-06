@@ -5,8 +5,6 @@ const CATEGORIES = ['Workshop', 'Training', 'Volunteering', 'Talk', 'Other']
 const MERITS = ['Merit', 'Non-merit']
 const EMPTY = { title: '', organiser: '', category: 'Workshop', merit: 'Merit', date: '', time: '', deadline: '', venue: '', description: '' }
 const FIELDS = [['title', 'Title'], ['organiser', 'Organiser'], ['date', 'Date', 'date'], ['time', 'Start time', 'time'], ['deadline', 'Registration deadline', 'date'], ['venue', 'Venue']]
-const input = 'w-full rounded-lg border border-[#b99a7a] bg-white p-2'
-const button = 'rounded-lg bg-[#800020] px-4 py-2 text-[#fff6e3]'
 
 // Temporary browser storage: replace with Supabase once the table is ready
 function load() {
@@ -42,53 +40,77 @@ export default function ProgrammesPage() {
     .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))
 
   const select = (name, value, onChange, options, all) => (
-    <select name={name} aria-label={name} value={value} onChange={onChange} className={input}>
-      {all && <option value="">{all}</option>}
-      {options.map((o) => <option key={o}>{o}</option>)}
-    </select>
+    <label className="field">
+      {all || 'Category'}
+      <select name={name} aria-label={name} value={value} onChange={onChange}>
+        {all && <option value="">{all}</option>}
+        {options.map((o) => <option key={o}>{o}</option>)}
+      </select>
+    </label>
   )
 
   return (
-    <div className="text-[#35141c]">
-      <main className="mx-auto max-w-3xl space-y-4 p-4">
-        <form onSubmit={save} className="grid gap-3 rounded-xl border border-[#d9c3a5] p-4 sm:grid-cols-2">
-          <h2 className="text-xl font-bold text-[#800020] sm:col-span-2">{editingId ? 'Edit programme' : 'Create programme'}</h2>
+    <section className="page">
+      <h1>Programme Management</h1>
+      <p className="page-intro">Create, edit and discover campus programmes with merit classification.</p>
+
+      <form onSubmit={save} className="card form-card">
+        <h2>{editingId ? 'Edit programme' : 'Create programme'}</h2>
+        <div className="form-grid">
           {FIELDS.map(([name, label, type = 'text']) => (
-            <label key={name}>{label}
-              <input name={name} type={type} value={form[name]} onChange={change} required className={input} />
+            <label className="field" key={name}>{label}
+              <input name={name} type={type} value={form[name]} onChange={change} required />
             </label>
           ))}
-          <label>Category{select('category', form.category, change, CATEGORIES)}</label>
-          <label>Merit type{select('merit', form.merit, change, MERITS)}</label>
-          <label className="sm:col-span-2">Description
-            <textarea name="description" value={form.description} onChange={change} required className={input} />
+          <label className="field">Category
+            <select name="category" value={form.category} onChange={change}>
+              {CATEGORIES.map((o) => <option key={o}>{o}</option>)}
+            </select>
           </label>
-          <div className="flex gap-2 sm:col-span-2">
-            <button className={button}>Save programme</button>
-            <button type="button" onClick={clear} className="px-4 text-[#800020] underline">Clear</button>
-          </div>
-        </form>
-
-        <h2 className="text-xl font-bold text-[#800020]">Discover programmes</h2>
-        <div className="grid gap-2 sm:grid-cols-3">
-          <input type="search" aria-label="search" placeholder="Search title, organiser, venue" value={search} onChange={(e) => setSearch(e.target.value)} className={input} />
-          {select('filter category', category, (e) => setCategory(e.target.value), CATEGORIES, 'All categories')}
-          {select('filter merit', merit, (e) => setMerit(e.target.value), MERITS, 'Merit and non-merit')}
+          <label className="field">Merit type
+            <select name="merit" value={form.merit} onChange={change}>
+              {MERITS.map((o) => <option key={o}>{o}</option>)}
+            </select>
+          </label>
+          <label className="field field-wide">Description
+            <textarea name="description" value={form.description} onChange={change} required rows={3} />
+          </label>
         </div>
-        {shown.length === 0 && <p>No programmes found.</p>}
-        {shown.map((p) => (
-          <article key={p.id} className="rounded-lg border-l-8 border-[#800020] bg-white p-4 break-words">
-            <h3 className="font-bold text-[#800020]">{p.title}</h3>
-            <p>{p.category} · {p.merit} · {p.date} {p.time}</p>
-            <details className="my-2">
-              <summary>View details</summary>
-              <p>{p.description}</p>
-              <p>Organiser: {p.organiser} | Venue: {p.venue} | Register by: {p.deadline}</p>
-            </details>
-            <button className={button} onClick={() => { const { id, ...rest } = p; setForm(rest); setEditingId(id); scrollTo(0, 0) }}>Edit</button>
-          </article>
-        ))}
-      </main>
-    </div>
+        <div className="form-actions">
+          <button type="submit" className="btn btn-primary">{editingId ? 'Save changes' : 'Save programme'}</button>
+          <button type="button" className="btn btn-ghost" onClick={clear}>Clear</button>
+        </div>
+      </form>
+
+      <h2 className="section-title">Discover programmes</h2>
+      <div className="filter-bar">
+        <input type="search" aria-label="search" placeholder="Search title, organiser, venue" value={search} onChange={(e) => setSearch(e.target.value)} />
+        <select aria-label="filter category" value={category} onChange={(e) => setCategory(e.target.value)}>
+          <option value="">All categories</option>
+          {CATEGORIES.map((o) => <option key={o}>{o}</option>)}
+        </select>
+        <select aria-label="filter merit" value={merit} onChange={(e) => setMerit(e.target.value)}>
+          <option value="">Merit and non-merit</option>
+          {MERITS.map((o) => <option key={o}>{o}</option>)}
+        </select>
+      </div>
+
+      {shown.length === 0 && <p className="empty-note">No programmes found.</p>}
+      {shown.map((p) => (
+        <article key={p.id} className="card programme-card">
+          <div className="programme-head">
+            <h3>{p.title}</h3>
+            <span className={`badge ${p.merit === 'Merit' ? 'badge-merit' : 'badge-nonmerit'}`}>{p.merit}</span>
+          </div>
+          <p className="programme-meta">{p.category} · {p.date} {p.time}</p>
+          <details>
+            <summary>View details</summary>
+            <p>{p.description}</p>
+            <p>Organiser: {p.organiser} · Venue: {p.venue} · Register by: {p.deadline}</p>
+          </details>
+          <button className="btn btn-ghost" onClick={() => { const { id, ...rest } = p; setForm(rest); setEditingId(id); scrollTo(0, 0) }}>Edit</button>
+        </article>
+      ))}
+    </section>
   )
 }
