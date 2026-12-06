@@ -5,6 +5,8 @@ import SchedulePage from './pages/SchedulePage.jsx'
 import ParticipationPage from './pages/ParticipationPage.jsx'
 import RecommendationsPage from './pages/RecommendationsPage.jsx'
 import OrganiserDashboardPage from './pages/OrganiserDashboardPage.jsx'
+import StudentDashboardPage from './pages/StudentDashboardPage.jsx'
+
 
 const pages = {
   discover: { title: 'Discover Programmes', component: DiscoverPage },
