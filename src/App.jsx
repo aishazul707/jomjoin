@@ -14,6 +14,7 @@ const pages = {
   participation: { title: 'My Participation', component: ParticipationPage },
   recommendations: { title: 'Recommendations', component: RecommendationsPage },
   organiser: { title: 'Organiser Dashboard', component: OrganiserDashboardPage },
+  student: { title: 'Student Dashboard', component: StudentDashboardPage },
 }
 
 export default function App({ currentPage, onNavigate }) {
