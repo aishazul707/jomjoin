@@ -5,9 +5,11 @@ import SchedulePage from './pages/SchedulePage.jsx'
 import ParticipationPage from './pages/ParticipationPage.jsx'
 import RecommendationsPage from './pages/RecommendationsPage.jsx'
 import OrganiserDashboardPage from './pages/OrganiserDashboardPage.jsx'
+import ProgrammesPage from './features/programmes/ProgrammesPage.jsx'
 
 const pages = {
   discover: { title: 'Discover Programmes', component: DiscoverPage },
+  programmes: { title: 'Programme Management', component: ProgrammesPage },
   schedule: { title: 'My Schedule', component: SchedulePage },
   participation: { title: 'My Participation', component: ParticipationPage },
   recommendations: { title: 'Recommendations', component: RecommendationsPage },

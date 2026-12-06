@@ -49,11 +49,7 @@ export default function ProgrammesPage() {
   )
 
   return (
-    <div className="min-h-screen bg-[#fff6e3] text-[#35141c]">
-      <header className="bg-[#800020] p-5 text-center text-[#fff6e3]">
-        <h1 className="text-3xl font-bold">JomJoin!</h1>
-        <p>Find programmes worth joining</p>
-      </header>
+    <div className="text-[#35141c]">
       <main className="mx-auto max-w-3xl space-y-4 p-4">
         <form onSubmit={save} className="grid gap-3 rounded-xl border border-[#d9c3a5] p-4 sm:grid-cols-2">
           <h2 className="text-xl font-bold text-[#800020] sm:col-span-2">{editingId ? 'Edit programme' : 'Create programme'}</h2>
