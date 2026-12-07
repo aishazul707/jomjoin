@@ -1,0 +1,16 @@
+.recommendation-list h2 {
+  margin: 1.75rem 0 0.25rem;
+  color: var(--color-primary-dark);
+  font-size: 1.25rem;
+}
+
+.recommendation-caption {
+  margin: 0 0 0.5rem;
+  color: var(--color-text-muted);
+}
+
+.recommendation-empty {
+  margin-top: 1.25rem;
+  text-align: center;
+  padding: 2.5rem 1.25rem;
+}

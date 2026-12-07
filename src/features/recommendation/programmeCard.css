@@ -1,0 +1,124 @@
+.programme-card h3 {
+  margin: 0.5rem 0 0.25rem;
+  font-size: 1.05rem;
+  color: var(--color-text);
+}
+
+.programme-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.match-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.match-highly-recommended {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.match-good-match {
+  background-color: rgba(128, 0, 32, 0.14);
+  color: var(--color-primary-dark);
+}
+
+.match-low-match {
+  background-color: rgba(43, 43, 43, 0.08);
+  color: var(--color-text-muted);
+}
+
+.match-score {
+  margin-top: 0.75rem;
+}
+
+.match-score-bar {
+  height: 8px;
+  border-radius: 999px;
+  background-color: rgba(128, 0, 32, 0.12);
+  overflow: hidden;
+}
+
+.match-score-fill {
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--color-primary);
+  transition: width 0.3s ease;
+}
+
+.match-score-number {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+.match-explanations {
+  margin: 0.6rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+}
+
+.match-explanations-none {
+  margin: 0.6rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+  font-style: italic;
+}
+
+.card-clash-warning {
+  margin-top: 0.75rem;
+  background-color: rgba(128, 0, 32, 0.08);
+  border-left: 4px solid var(--color-primary);
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+  color: var(--color-primary-dark);
+  font-size: 0.85rem;
+}
+
+.card-clash-warning strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.card-clash-warning ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.btn-card-add,
+.btn-card-scheduled {
+  margin-top: 0.9rem;
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.btn-card-add {
+  border: none;
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.btn-card-add:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.btn-card-scheduled {
+  border: 1.5px solid var(--color-primary);
+  background-color: rgba(128, 0, 32, 0.08);
+  color: var(--color-primary-dark);
+  cursor: default;
+}
