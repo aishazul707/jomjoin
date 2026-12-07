@@ -8,14 +8,17 @@ import OrganiserDashboardPage from './pages/OrganiserDashboardPage.jsx'
 import AuthForm from './features/auth/AuthForm.jsx'
 import RequireAuth from './features/auth/RequireAuth.jsx'
 import { useAuth } from './features/auth/AuthContext.jsx'
+import ProgrammesPage from './features/programmes/ProgrammesPage.jsx'
 
 const pages = {
   discover: { title: 'Discover Programmes', component: DiscoverPage, requiresAuth: false },
+  programmes: { title: 'Programme Management', component: ProgrammesPage, requiresAuth: true },
   schedule: { title: 'My Schedule', component: SchedulePage, requiresAuth: true },
   participation: { title: 'My Participation', component: ParticipationPage, requiresAuth: true },
   recommendations: { title: 'Recommendations', component: RecommendationsPage, requiresAuth: false },
   organiser: { title: 'Organiser Dashboard', component: OrganiserDashboardPage, requiresAuth: true },
   auth: { title: 'Account', component: AuthForm, requiresAuth: false, onLoginSuccessPage: 'discover' },
+
 }
 
 export default function App({ currentPage, onNavigate }) {

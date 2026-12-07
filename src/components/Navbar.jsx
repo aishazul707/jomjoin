@@ -3,6 +3,7 @@ import { useAuth } from '../features/auth/AuthContext.jsx'
 
 const navItems = [
   { id: 'discover', label: 'Discover' },
+  { id: 'programmes', label: 'Programmes' },
   { id: 'schedule', label: 'My Schedule' },
   { id: 'participation', label: 'My Participation' },
   { id: 'recommendations', label: 'Recommendations' },
