@@ -5,10 +5,12 @@ import SchedulePage from './pages/SchedulePage.jsx'
 import ParticipationPage from './pages/ParticipationPage.jsx'
 import RecommendationsPage from './pages/RecommendationsPage.jsx'
 import OrganiserDashboardPage from './pages/OrganiserDashboardPage.jsx'
+
 import AuthForm from './features/auth/AuthForm.jsx'
 import RequireAuth from './features/auth/RequireAuth.jsx'
 import { useAuth } from './features/auth/AuthContext.jsx'
 import ProgrammesPage from './features/programmes/ProgrammesPage.jsx'
+import StudentDashboardPage from './pages/StudentDashboardPage.jsx'
 
 const pages = {
   discover: { title: 'Discover Programmes', component: DiscoverPage, requiresAuth: false },
@@ -17,10 +19,9 @@ const pages = {
   participation: { title: 'My Participation', component: ParticipationPage, requiresAuth: true },
   recommendations: { title: 'Recommendations', component: RecommendationsPage, requiresAuth: false },
   organiser: { title: 'Organiser Dashboard', component: OrganiserDashboardPage, requiresAuth: true },
+  student: { title: 'Student Dashboard', component: StudentDashboardPage, requiresAuth: true },
   auth: { title: 'Account', component: AuthForm, requiresAuth: false, onLoginSuccessPage: 'discover' },
-
 }
-
 export default function App({ currentPage, onNavigate }) {
   const { user, loading } = useAuth()
   // Signed-in users who land on the login page go straight to Discover.

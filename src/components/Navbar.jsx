@@ -8,6 +8,7 @@ const navItems = [
   { id: 'participation', label: 'My Participation' },
   { id: 'recommendations', label: 'Recommendations' },
   { id: 'organiser', label: 'Organiser Dashboard' },
+  { id: 'student', label: 'Student Dashboard' },
 ]
 
 export default function Navbar({ currentPage, onNavigate }) {
