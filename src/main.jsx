@@ -1,6 +1,7 @@
 import { StrictMode, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App.jsx'
+import { AuthProvider } from './features/auth/AuthContext.jsx'
 import './styles/global.css'
 
 function Root() {
@@ -8,7 +9,9 @@ function Root() {
   const [page, setPage] = useState('discover')
   return (
     <StrictMode>
-      <App currentPage={page} onNavigate={setPage} />
+      <AuthProvider>
+        <App currentPage={page} onNavigate={setPage} />
+      </AuthProvider>
     </StrictMode>
   )
 }

@@ -5,17 +5,25 @@ import SchedulePage from './pages/SchedulePage.jsx'
 import ParticipationPage from './pages/ParticipationPage.jsx'
 import RecommendationsPage from './pages/RecommendationsPage.jsx'
 import OrganiserDashboardPage from './pages/OrganiserDashboardPage.jsx'
+import AuthForm from './features/auth/AuthForm.jsx'
+import RequireAuth from './features/auth/RequireAuth.jsx'
+import { useAuth } from './features/auth/AuthContext.jsx'
 
 const pages = {
-  discover: { title: 'Discover Programmes', component: DiscoverPage },
-  schedule: { title: 'My Schedule', component: SchedulePage },
-  participation: { title: 'My Participation', component: ParticipationPage },
-  recommendations: { title: 'Recommendations', component: RecommendationsPage },
-  organiser: { title: 'Organiser Dashboard', component: OrganiserDashboardPage },
+  discover: { title: 'Discover Programmes', component: DiscoverPage, requiresAuth: false },
+  schedule: { title: 'My Schedule', component: SchedulePage, requiresAuth: true },
+  participation: { title: 'My Participation', component: ParticipationPage, requiresAuth: true },
+  recommendations: { title: 'Recommendations', component: RecommendationsPage, requiresAuth: false },
+  organiser: { title: 'Organiser Dashboard', component: OrganiserDashboardPage, requiresAuth: true },
+  auth: { title: 'Account', component: AuthForm, requiresAuth: false, onLoginSuccessPage: 'discover' },
 }
 
 export default function App({ currentPage, onNavigate }) {
-  const { title, component: PageComponent } = pages[currentPage]
+  const { user, loading } = useAuth()
+  // Signed-in users who land on the login page go straight to Discover.
+  const effectivePage = currentPage === 'auth' && !loading && user ? 'discover' : currentPage
+  const page = pages[effectivePage] ?? pages.discover
+  const { title, component: PageComponent, requiresAuth, onLoginSuccessPage } = page
 
   return (
     <div className="app-shell">
@@ -27,7 +35,16 @@ export default function App({ currentPage, onNavigate }) {
       </header>
       <Navbar currentPage={currentPage} onNavigate={onNavigate} />
       <main className="app-main">
-        <PageComponent title={title} />
+        {requiresAuth ? (
+          <RequireAuth onNavigate={onNavigate}>
+            <PageComponent title={title} />
+          </RequireAuth>
+        ) : (
+          <PageComponent
+            title={title}
+            {...(onLoginSuccessPage ? { onLoginSuccess: () => onNavigate(onLoginSuccessPage) } : {})}
+          />
+        )}
       </main>
       <Footer />
     </div>

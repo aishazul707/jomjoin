@@ -1,3 +1,6 @@
+import { useState } from 'react'
+import { useAuth } from '../features/auth/AuthContext.jsx'
+
 const navItems = [
   { id: 'discover', label: 'Discover' },
   { id: 'schedule', label: 'My Schedule' },
@@ -7,6 +10,16 @@ const navItems = [
 ]
 
 export default function Navbar({ currentPage, onNavigate }) {
+  const { user, signOut, loading } = useAuth()
+  const [signingOut, setSigningOut] = useState(false)
+
+  async function handleSignOut() {
+    setSigningOut(true)
+    await signOut()
+    setSigningOut(false)
+    onNavigate('discover')
+  }
+
   return (
     <nav className="navbar" aria-label="Main navigation">
       <ul>
@@ -22,6 +35,31 @@ export default function Navbar({ currentPage, onNavigate }) {
             </a>
           </li>
         ))}
+        <li className="nav-auth">
+          {loading ? null : user ? (
+            <>
+              <span className="nav-user" title={user.email}>
+                {user.email}
+              </span>
+              <button
+                type="button"
+                className="btn btn-outline"
+                onClick={handleSignOut}
+                disabled={signingOut}
+              >
+                {signingOut ? 'Logging out…' : 'Log out'}
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              className="btn btn-outline"
+              onClick={() => onNavigate('auth')}
+            >
+              Log in
+            </button>
+          )}
+        </li>
       </ul>
     </nav>
   )
