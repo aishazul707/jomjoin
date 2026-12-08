@@ -1,84 +1,66 @@
-const DEMO_PROGRAMMES = [
-  {
-    id: 1,
-    name: 'AI & Prompt Engineering Bootcamp',
-    type: 'Workshop',
-    date: '2026-12-14',
-    time: '2:00 PM',
-    location: 'DK1, FSKTM',
-    merit: true,
-  },
-  {
-    id: 2,
-    name: 'Campus Sustainability & Tree Planting',
-    type: 'Volunteering',
-    date: '2026-12-19',
-    time: '8:30 AM',
-    location: 'UPM Green Zone',
-    merit: true,
-  },
-  {
-    id: 3,
-    name: 'Frontend UI/UX Design Sprint',
-    type: 'Competition',
-    date: '2026-12-27',
-    time: '9:00 AM',
-    location: 'FSKTM Lab',
-    merit: false,
-  },
-]
+import { loadSchedule } from '../features/recommendation/scheduleStorage.js'
+import { getAllProgrammes } from '../data/programmeStore.js'
 
-export default function StudentDashboardPage({ title = 'Student Dashboard' }) {
-  const programmes = DEMO_PROGRAMMES
-  const meritCount = programmes.filter((p) => Boolean(p.merit)).length
+export default function StudentDashboardPage() {
+  const schedule = loadSchedule()
+  const programmes = getAllProgrammes()
+  const joined = schedule.programmes
+  const merit = joined.filter(p => p.merit).length
 
   return (
-    <section
-      className="page"
-      style={{
-        backgroundColor: '#FAF6F0',
-        color: '#24191C',
-        padding: '24px',
-        minHeight: '70vh',
-      }}
-    >
-      <h1 style={{ color: '#6B1D2F', marginTop: 0 }}>{title}</h1>
-      <p style={{ color: '#63565A' }}>
-        Explore campus programmes, merit opportunities, and your participation summary.
+    <section className="page">
+      <h1>Student Dashboard</h1>
+
+      <p className="page-intro">
+        Welcome to JomJoin! Manage your campus activities
+        and make the most of your student journey.
       </p>
 
       <div className="card-grid">
         <article className="card">
-          <h2 style={{ color: '#6B1D2F' }}>Programmes to explore</h2>
-          <p>{programmes.length} programmes listed</p>
+          <h2>Available Programmes</h2>
+          <h1>{programmes.length}</h1>
+          <p>Explore campus opportunities</p>
         </article>
 
         <article className="card">
-          <h2 style={{ color: '#5E7A66' }}>Merit programmes</h2>
-          <p>{meritCount} programmes offer merit</p>
+          <h2>Scheduled Programmes</h2>
+          <h1>{joined.length}</h1>
+          <p>Programmes in your schedule</p>
         </article>
 
         <article className="card">
-          <h2 style={{ color: '#6B1D2F' }}>My activity</h2>
-          <p>Your joined programmes will appear here.</p>
+          <h2>Merit Opportunities</h2>
+          <h1>{merit}</h1>
+          <p>Merit programmes scheduled</p>
+        </article>
+
+        <article className="card">
+          <h2>Personal Commitments</h2>
+          <h1>{schedule.commitments.length}</h1>
+          <p>Classes, meetings and other activities</p>
         </article>
       </div>
 
-      <h2 style={{ color: '#6B1D2F', marginTop: '24px' }}>Programmes</h2>
+      <h2>My Planned Programmes</h2>
+
       <div className="card-grid">
-        {programmes.map((programme) => (
-          <article className="card" key={programme.id}>
-            <span className={`badge ${programme.merit ? 'badge-merit' : 'badge-nonmerit'}`}>
-              {programme.merit ? 'Merit' : 'Non-Merit'}
-            </span>
-            <h3>{programme.name}</h3>
-            <p>{programme.type}</p>
-            <p>
-              {programme.date} · {programme.time}
-            </p>
-            <p>{programme.location}</p>
+        {joined.length === 0 ? (
+          <article className="card">
+            <p>No programmes scheduled yet.</p>
           </article>
-        ))}
+        ) : (
+          joined.map(p => (
+            <article className="card" key={p.id}>
+              <span className={`badge ${p.merit ? 'badge-merit' : 'badge-nonmerit'}`}>
+                {p.merit ? 'Merit' : 'Non-Merit'}
+              </span>
+              <h2>{p.name}</h2>
+              <p>{p.date} | {p.start}</p>
+              <p>{p.location}</p>
+            </article>
+          ))
+        )}
       </div>
     </section>
   )
